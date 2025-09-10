@@ -1,0 +1,128 @@
+/* Общие стили */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #2c003e, #1a1a2e 60%, #0f0f1e 100%);
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+  }
+  
+  #fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+  }
+  
+  .container {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 0 10px;
+    width: 100%;
+    max-width: 480px; /* Чтобы на телефоне текст не вылазил */
+    box-sizing: border-box;
+  }
+  
+  .title {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0px 4px 15px rgba(0,0,0,0.6);
+    margin-bottom: 20px;
+    word-wrap: break-word;
+    animation: fadeIn 2s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  button {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff758c, #ff7eb3);
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 100, 150, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 120, 160, 0.7);
+  }
+  
+  #message {
+    display: none;
+    margin-top: 20px;
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, #ffecd2, #fcb69f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0px 3px 10px rgba(255,200,200,0.5);
+    animation: fadeMessage 2s ease-in-out;
+  }
+  
+  @keyframes fadeMessage {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  
+  .heart {
+    position: absolute;
+    font-size: 28px;
+    animation: float linear forwards;
+    filter: drop-shadow(0px 0px 6px rgba(255,0,0,0.6));
+    z-index: 1;
+  }
+  
+  @keyframes float {
+    from { transform: translateY(100vh) scale(0.8); opacity: 1; }
+    to { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+  }
+  
+  .hug-container {
+    position: fixed;
+    bottom: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 30px;
+    font-size: 4rem;
+    opacity: 0;
+    z-index: 3;
+  }
+  
+  .hug-container.active {
+    animation: hugAnimation 3s ease forwards;
+  }
+  
+  @keyframes hugAnimation {
+    0% { opacity: 0; bottom: -120px; }
+    40% { opacity: 1; bottom: 80px; }
+    70% { transform: translateX(-50%) scale(1.1); }
+    100% { opacity: 0; bottom: 120px; }
+  }
+  
+  /* Адаптив */
+  @media (max-width: 480px) {
+    .title { font-size: 2rem; }
+    button { font-size: 1rem; padding: 10px 0; }
+    #message { font-size: 1.4rem; }
+    .hug-container { font-size: 3rem; gap: 20px; }
+  }
+  
